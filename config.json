@@ -1,0 +1,18 @@
+{
+  "vantage": "falcon",
+  "domains_file": "/mnt/dev/Code/VT_CS/Network/research_project/falcon_default_shape/test-domains.txt",
+  "cycles": 30,
+  "repeats": 1,
+  "protocols": ["do53", "dot", "doh"],
+  "shapes": ["default"],
+  "dnssec": [true, false],
+  "modes": ["dns", "page"],
+  "qtype": "A",
+  "dns_resolvers": ["cloudflare", "google"],
+  "timeout": 15,
+  "seed": 1234,
+  "dns_stub_port": 10533,
+  "cooldown_seconds": 0,
+  "prepare_command": [],
+  "cleanup_command": []
+}
