@@ -1,8 +1,14 @@
 # Table of contents 
 
+* [Overview](#overview)
 * [Files](#files)
 * [Quickstart Guide](#quickstart-guide)
+* [Mobile Simulation](#mobile-simulation)
 
+# Overview
+
+This repository is meant provide the tools to replicate the study in the academic paper, [Comparing the Effects of DNS, DoT, and DoH on Web Performance](https://dl.acm.org/doi/abs/10.1145/3366423.3380139). The tools enable the measurement of DNS response time and page load times using 
+Cloudflare and Google DNS resolvers using unencrypted DNS over port 53 (do53), DNS over TCP (DoT), and DNS over HTTPS (DoH).
 
 # Files 
 
@@ -123,3 +129,45 @@ enter a new job such as the following
 ```
 0 * * * * <absolute/path/to/.venv/bin/python3> -u experiment.py --config <absolute/path/to/config.json> --db <absolute/path/to/database>>
 ```
+
+
+# Mobile Simulation
+
+In order to simulate the shape of a mobile connection using 4G or 5G networks, 
+there are scripts included that shape the network. 
+
+These scripts require root permission in order to run. However, it's not advisable 
+to run the experiment itself as root. One way to accomplis this is to make the 
+setup and teardown files system executables and giving root permission to execute
+specifically those files. To accomplish this, run the following as root or with 
+sudo:
+
+```bash
+mkdir -p /usr/local/sbin/dns-experiment
+
+install -o root -g root -m 755 setup_4G_lossy.sh setup_4G.sh setup_5G_lossy.sh setup_5G.sh cleanup_wrapper.sh /usr/local/sbin/dns-experiment
+
+visudo -f /etc/sudoers.d/snd-experiment
+```
+
+with /etc/sudoers.d/dns-experiment open, enter the following
+
+```
+<username> ALL=(root) NOPASSWD: /usr/local/sbin/dns-experiment/setup_4G.sh ""
+<username> ALL=(root) NOPASSWD: /usr/local/sbin/dns-experiment/setup_4G_lossy.sh ""
+<username> ALL=(root) NOPASSWD: /usr/local/sbin/dns-experiment/setup_5G.sh ""
+<username> ALL=(root) NOPASSWD: /usr/local/sbin/dns-experiment/setup_5G_lossy.sh ""
+<username> ALL=(root) NOPASSWD: /usr/local/sbin/dns-experiment/cleanup_network_shape.sh ""
+```
+
+Finally validate the configuration with 
+
+```bash
+visudo -c
+```
+
+uncomment the specific network shape desired in setup_wrapper.sh, add the absolute
+path to setup_wrapper.sh in prepare_command in config.json, and add the absolute 
+path to cleanup_wrapper.sh in cleanup_command in config.json.
+
+
