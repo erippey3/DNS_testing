@@ -1,0 +1,13 @@
+vantage,protocol,shape,dnssec_enabled,dns_resolver,successes,failures,median_latency_ms,mean_latency_ms,stddev_latency_ms
+education,do53,default,False,cloudflare,1991,9,11.239,42.03614414866901,107.82073039198035
+education,do53,default,False,google,1994,6,10.261,26.492179538615847,86.399398289343
+education,doh,default,True,cloudflare,1994,6,47.0215,82.30492527582749,111.94520755605674
+education,dot,default,True,cloudflare,1993,7,84.591,112.4549719016558,92.6496576948729
+education,doh,default,False,google,1997,3,47.474,62.27023585378067,59.386719361529025
+education,dot,default,False,cloudflare,1995,5,85.194,121.98486165413534,134.55987868189226
+education,dot,default,True,google,1994,6,51.666,70.69196188565697,119.91081696202517
+education,doh,default,True,google,1994,6,48.6475,66.82171213640923,90.10151017035068
+education,doh,default,False,cloudflare,1994,6,48.0395,80.15127683049148,105.29217887325328
+education,do53,default,True,cloudflare,1991,9,11.299,40.322347061778004,89.84445815290745
+education,do53,default,True,google,1994,6,11.937,30.859404212637916,86.19506217932931
+education,dot,default,False,google,1996,4,51.754,65.32696593186373,48.85772315363493
